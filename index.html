@@ -8,9 +8,55 @@
 </style></head>
 <body><header><div class="top"><div class="row between"><div><h1>Je lis l’arabe 🌿</h1><p>Un pas après l’autre, de la lettre au mot.</p></div><span class="pill" style="background:#ffffff25;color:white">تعلم العربية</span></div></div></header>
 <main class="wrap">
-<nav aria-label="Navigation"><button class="active" data-page="home">Accueil</button><button data-page="letters">Lettres</button><button data-page="sounds">Voyelles</button><button data-page="build">Assembler</button><button data-page="path">Parcours</button><button data-page="quiz">Quiz</button></nav>
-<section id="home"><div class="card"><div class="hero"><h2>مرحبا ! Bienvenue</h2><p>Découvre les lettres, écoute leurs noms, puis assemble-les pour lire tes premières syllabes.</p><div class="row"><span class="pill" id="learnedCount">0 / 28 lettres découvertes</span><span class="pill" id="starCount">⭐ 0 étoile</span></div><div class="bar" style="margin-top:12px"><span id="progressBar"></span></div></div><div class="statgrid"><div class="stat"><b id="statLetters">0</b><small>Lettres</small></div><div class="stat"><b id="statStars">0</b><small>Étoiles</small></div><div class="stat"><b id="statQuiz">0</b><small>Réussites</small></div></div></div><div class="card"><h3>Ton petit programme</h3><p>① Découvre 2 lettres · ② Écoute et répète · ③ Assemble 2 syllabes.</p><button data-go="letters">Commencer</button> <button class="soft" data-go="build">Aller à l’atelier</button></div><div class="card"><h3>Conseil du jour</h3><p class="muted">En arabe, on lit généralement de droite à gauche. Prends le temps d’observer la forme de chaque lettre.</p></div></section>
+<nav aria-label="Navigation"><button class="active" data-page="home">Accueil</button><button data-page="start">Débuter</button><button data-page="letters">Lettres</button><button data-page="forms">Formes</button><button data-page="sounds">Voyelles</button><button data-page="build">Assembler</button><button data-page="path">Parcours</button><button data-page="quiz">Quiz</button></nav>
+<section id="home"><div class="card"><div class="hero"><h2>مرحبا ! Bienvenue</h2><p>Pars de zéro : découvre les lettres, comprends leurs formes, écoute les voyelles et apprends à lire pas à pas. Les voyelles seront retirées progressivement.</p><div class="row"><span class="pill" id="learnedCount">0 / 28 lettres découvertes</span><span class="pill" id="starCount">⭐ 0 étoile</span></div><div class="bar" style="margin-top:12px"><span id="progressBar"></span></div></div><div class="statgrid"><div class="stat"><b id="statLetters">0</b><small>Lettres</small></div><div class="stat"><b id="statStars">0</b><small>Étoiles</small></div><div class="stat"><b id="statQuiz">0</b><small>Réussites</small></div></div></div><div class="card"><h3>Ton petit programme</h3><p>① Découvre 2 lettres · ② Écoute et répète · ③ Assemble 2 syllabes.</p><button data-go="letters">Commencer</button> <button class="soft" data-go="build">Aller à l’atelier</button></div><div class="card"><h3>Conseil du jour</h3><p class="muted">En arabe, on lit généralement de droite à gauche. Prends le temps d’observer la forme de chaque lettre.</p></div></section>
 <section id="letters" hidden><div class="card"><h2 class="section-title">Les 28 lettres</h2><p class="muted">Touche une lettre pour voir son nom et écouter sa prononciation.</p><div class="grid" id="letterGrid"></div><div class="detail" id="letterDetail" hidden><div class="ar" id="letterGlyph"></div><h2 id="letterName"></h2><p class="muted" id="letterHint"></p><div class="row" style="justify-content:center"><button id="letterSpeak">🔊 Écouter</button><button class="soft" id="markLearned">Marquer comme découverte</button></div></div></div></section>
+<section id="start" hidden>
+<div class="card">
+<h2>Bienvenue dans ta première leçon 🌿</h2>
+<p>Tu pars de zéro ? C'est parfait. Nous allons avancer doucement, une petite découverte à la fois.</p>
+<div class="hero">
+<h3>La règle la plus importante</h3>
+<p>En arabe, les lettres se lisent de droite à gauche. Une lettre peut changer de forme quand elle rejoint ses voisines, mais elle garde son identité.</p>
+<div class="ar" style="font-size:54px;text-align:center">بَابٌ</div>
+<p class="muted">Pour commencer, nous lisons avec les voyelles visibles. Elles seront retirées progressivement, seulement quand tu seras prêt.</p>
+</div>
+<h3>Ta première mission</h3>
+<div class="lesson">
+<b>1. Observe la lettre</b>
+<div class="ar big">ب</div>
+<p>Elle s'appelle Ba. Son point est en dessous. Cherche toujours le point : c'est un indice précieux.</p>
+<button id="startListen">🔊 Écouter le nom</button>
+</div>
+<div class="lesson">
+<b>2. Observe les quatre écritures</b>
+<div class="grid" style="grid-template-columns:repeat(2,1fr)">
+<div class="stat"><span class="ar">ب</span><b>Isolée</b></div>
+<div class="stat"><span class="ar">بـ</span><b>Début</b></div>
+<div class="stat"><span class="ar">ـبـ</span><b>Milieu</b></div>
+<div class="stat"><span class="ar">ـب</span><b>Fin</b></div>
+</div>
+<p class="muted">Le point reste sous la lettre. Les petits traits montrent les attaches avec les lettres voisines.</p>
+</div>
+<div class="lesson">
+<b>3. Ajoute une voyelle</b>
+<div class="row between">
+<span class="ar">بَ</span><span class="ar">بِ</span><span class="ar">بُ</span>
+</div>
+<p class="muted">La fatha donne un son bref « a », la kasra un son bref « i », et la damma un son bref « ou ».</p>
+<button id="startVowels">🔊 Écouter les exemples</button>
+</div>
+<button class="gold" data-go="forms">Continuer : les formes des lettres</button>
+</div>
+</section>
+<section id="forms" hidden><div class="card">
+<h2>Reconnaître les 4 formes d’une lettre</h2>
+<p class="muted">Une lettre arabe peut changer de dessin selon sa place dans le mot. Elle garde le même nom et le même son. Lis de droite à gauche.</p>
+<div class="hero"><b>Le mémo à retenir</b><p>Début : elle se lie à la lettre suivante, à gauche sur la page. Milieu : elle se lie à la lettre précédente et à la suivante. Fin : elle se lie à la lettre précédente, à droite sur la page. Seule : elle est isolée.</p><p class="muted">Attention : ا د ذ ر ز و ne s’attachent pas à la lettre qui vient après. Elles coupent donc la liaison.</p></div>
+<h3>Choisis une lettre</h3><div class="grid" id="formLetterGrid"></div>
+<div class="detail" id="formDetail"><h3 id="formName">ب · Ba</h3><div class="grid" style="grid-template-columns:repeat(2,1fr)" id="formExamples"></div><p class="muted" id="formTip">Astuce : Ba garde un point dessous dans toutes ses formes.</p><button id="formListen">🔊 Écouter le nom</button></div>
+</div><div class="card"><h2>Les familles pour mémoriser</h2><p class="muted">Apprends les lettres qui ont le même squelette ensemble. Les points permettent ensuite de les distinguer.</p><div id="shapeFamilies"></div></div>
+<div class="card"><h2>Mini-défi : reconnais la forme</h2><p class="muted">Regarde la lettre et choisis sa position.</p><div class="big ar" id="formQuizGlyph">بـ</div><div class="row"><button class="soft" data-form-answer="isolée">Isolée</button><button class="soft" data-form-answer="début">Début</button><button class="soft" data-form-answer="milieu">Milieu</button><button class="soft" data-form-answer="fin">Fin</button></div><p class="feedback" id="formQuizFeedback"></p><button id="formQuizNext">Nouvelle question</button></div></section>
 <section id="sounds" hidden><div class="card"><h2>Les voyelles courtes</h2><p class="muted">Les signes placés au-dessus ou au-dessous d’une consonne changent le son.</p><div id="vowelList"></div><p class="muted">Écoute chaque exemple plusieurs fois. Les transcriptions françaises sont des repères approximatifs.</p></div></section>
 <section id="build" hidden><div class="card"><h2>Atelier : assembler les sons</h2><p class="muted">Choisis les syllabes dans l’ordre souhaité. Elles s’ajoutent de droite à gauche dans la zone de lecture.</p><div class="assembly" id="assembly" aria-live="polite">اختر مقطعًا</div><div class="row" style="margin:12px 0"><button id="sayAssembly">🔊 Écouter l’assemblage</button><button class="soft" id="clearAssembly">Effacer</button></div><h3>Choisis une syllabe</h3><div class="syllables" id="syllableGrid"></div><p class="feedback" id="buildFeedback"></p><div class="lesson"><b>Défi guidé</b><p class="muted">Essaie de former بَ + ا + ب = بَاب (bâb, « porte »). Pour cet exercice, sélectionne les trois éléments proposés.</p><div class="row"><button class="soft" id="demoWord">Voir le modèle</button><button class="soft" id="hearDemo">🔊 Écouter le mot</button></div><div id="demoResult" class="muted"></div></div></div></section>
 <section id="path" hidden><div class="card"><h2>Ton parcours</h2><p class="muted">Progresse à ton rythme. Les niveaux sont ouverts pour l’instant : les exercices peuvent être repris autant de fois que nécessaire.</p><div id="levelList"></div></div></section>
@@ -24,6 +70,61 @@ function load(k,f){try{let v=JSON.parse(localStorage.getItem(k));return v===null
 function speak(t){if(!('speechSynthesis'in window)){alert('La synthèse vocale n’est pas disponible dans ce navigateur.');return}window.speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='ar-SA';u.rate=.72;u.pitch=1;const voices=speechSynthesis.getVoices();const v=voices.find(x=>x.lang.toLowerCase().startsWith('ar'));if(v)u.voice=v;u.onerror=()=>{$('buildFeedback').textContent='La voix arabe ne semble pas disponible. Vérifie les voix de ton iPhone.'};speechSynthesis.speak(u)}
 function page(n){document.querySelectorAll('main section').forEach(s=>s.hidden=s.id!==n);document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===n));if(n==='quiz')newQuiz();window.scrollTo({top:0,behavior:'smooth'})}document.querySelectorAll('[data-page]').forEach(b=>b.onclick=()=>page(b.dataset.page));document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>page(b.dataset.go));
 letters.forEach(([g,n,ar],i)=>{let b=document.createElement('button');b.className='letter';b.innerHTML='<span class="ar">'+g+'</span><small>'+n+'</small>';b.onclick=()=>{selected=i;$('letterGlyph').textContent=g;$('letterName').textContent=n;$('letterHint').textContent='Nom arabe : '+ar;$('letterDetail').hidden=false;update();$('letterDetail').scrollIntoView({behavior:'smooth',block:'nearest'})};$('letterGrid').append(b)});$('letterSpeak').onclick=()=>speak(letters[selected][2]);$('markLearned').onclick=()=>{if(!learned.includes(selected))learned.push(selected);save();update()};
+
+const positional=[
+['ا','Alif','ا','ا','ـا','ـا','Alif ne s’attache jamais à la lettre qui suit.'],
+['ب','Ba','ب','بـ','ـبـ','ـب','Ba garde un point dessous.'],
+['ت','Ta','ت','تـ','ـتـ','ـت','Ta a deux points au-dessus.'],
+['ث','Tha','ث','ثـ','ـثـ','ـث','Tha a trois points au-dessus.'],
+['ج','Jim','ج','جـ','ـجـ','ـج','Jim a un point dedans/en dessous.'],
+['ح','Ha (ح)','ح','حـ','ـحـ','ـح','Ha sans point : même squelette que ج et خ.'],
+['خ','Kha','خ','خـ','ـخـ','ـخ','Kha a un point au-dessus.'],
+['د','Dal','د','د','ـد','ـد','Dal ne s’attache pas à la lettre qui suit.'],
+['ذ','Dhal','ذ','ذ','ـذ','ـذ','Dhal : Dal avec un point au-dessus.'],
+['ر','Ra','ر','ر','ـر','ـر','Ra ne s’attache pas à la lettre qui suit.'],
+['ز','Zay','ز','ز','ـز','ـز','Zay : Ra avec un point au-dessus.'],
+['س','Sin','س','سـ','ـسـ','ـس','Sin a trois dents, sans points.'],
+['ش','Shin','ش','شـ','ـشـ','ـش','Shin : Sin avec trois points au-dessus.'],
+['ص','Sad','ص','صـ','ـصـ','ـص','Sad : grande boucle, sans point.'],
+['ض','Dad','ض','ضـ','ـضـ','ـض','Dad : Sad avec un point au-dessus.'],
+['ط','Ta (ط)','ط','طـ','ـطـ','ـط','Ta emphatique : pas de point.'],
+['ظ','Za (ظ)','ظ','ظـ','ـظـ','ـظ','Za emphatique : Ta avec un point au-dessus.'],
+['ع','Ayn','ع','عـ','ـعـ','ـع','Ayn : forme ouverte qui change beaucoup selon la place.'],
+['غ','Ghayn','غ','غـ','ـغـ','ـغ','Ghayn : Ayn avec un point au-dessus.'],
+['ف','Fa','ف','فـ','ـفـ','ـف','Fa a un point au-dessus.'],
+['ق','Qaf','ق','قـ','ـقـ','ـق','Qaf a deux points au-dessus.'],
+['ك','Kaf','ك','كـ','ـكـ','ـك','Kaf : repère sa petite marque en haut.'],
+['ل','Lam','ل','لـ','ـلـ','ـل','Lam est haut et élancé.'],
+['م','Mim','م','مـ','ـمـ','ـم','Mim forme une petite boucle.'],
+['ن','Nun','ن','نـ','ـنـ','ـن','Nun garde un point au-dessus.'],
+['ه','Ha (ه)','ه','هـ','ـهـ','ـه','Ha rond : observe sa boucle.'],
+['و','Waw','و','و','ـو','ـو','Waw ne s’attache pas à la lettre qui suit.'],
+['ي','Ya','ي','يـ','ـيـ','ـي','Ya a deux points dessous.']
+];
+let formSelected=1,formQuestion=0;
+function showForms(i){
+ formSelected=i;const x=positional[i];$('formName').textContent=x[0]+' · '+x[1];
+ const labels=['Isolée','Début','Milieu','Fin'];
+ $('formExamples').replaceChildren();
+ for(let j=0;j<4;j++){let d=document.createElement('div');d.className='stat';d.innerHTML='<span class="ar" style="font-size:48px">'+x[j+2]+'</span><b>'+labels[j]+'</b>'; $('formExamples').append(d)}
+ $('formTip').textContent=x[6];$('formListen').onclick=()=>speak(letters[i][2]);
+}
+positional.forEach((x,i)=>{let b=document.createElement('button');b.className='letter';b.innerHTML='<span class="ar">'+x[0]+'</span><small>'+x[1]+'</small>';b.onclick=()=>showForms(i);$('formLetterGrid').append(b)});
+showForms(1);$('startListen').onclick=()=>speak('بَاء');$('startVowels').onclick=()=>speak('بَ بِ بُ');
+const families=[
+['ب ت ث ن ي','Même base avec des points différents : Ba, Ta, Tha, Nun, Ya.'],
+['ج ح خ','Même forme générale : Jim a un point dessous, Ha aucun, Kha un point dessus.'],
+['د ذ','Même base : Dhal ajoute un point au-dessus.'],
+['ر ز','Même base : Zay ajoute un point au-dessus.'],
+['س ش','Même base : Shin ajoute trois points au-dessus.'],
+['ص ض','Même base : Dad ajoute un point au-dessus.'],
+['ط ظ','Même base : Za ajoute un point au-dessus.'],
+['ع غ','Même base : Ghayn ajoute un point au-dessus.']
+];
+families.forEach(([a,b])=>{let d=document.createElement('div');d.className='lesson';d.innerHTML='<b class="ar" style="font-size:28px">'+a+'</b><div class="muted">'+b+'</div>';$('shapeFamilies').append(d)});
+function nextFormQuestion(){formQuestion=Math.floor(Math.random()*28);let pos=Math.floor(Math.random()*4);window.formAnswer=['isolée','début','milieu','fin'][pos];$('formQuizGlyph').textContent=positional[formQuestion][pos+2];$('formQuizFeedback').textContent='';}
+document.querySelectorAll('[data-form-answer]').forEach(b=>b.onclick=()=>{$('formQuizFeedback').textContent=b.dataset.formAnswer===window.formAnswer?'Bravo ! Tu as reconnu la position. ⭐':'Pas encore. Observe si la lettre se lie à gauche, à droite ou des deux côtés.';});
+$('formQuizNext').onclick=nextFormQuestion;nextFormQuestion();
 vowels.forEach(([g,n,short,desc])=>{let d=document.createElement('div');d.className='lesson row between';d.innerHTML='<div class="row"><span class="ar">'+g+'</span><div><b>'+n+' · '+short+'</b><div class="muted">'+desc+'</div></div></div>';let b=document.createElement('button');b.textContent='🔊';b.setAttribute('aria-label','Écouter '+n);b.onclick=()=>speak(g);d.append(b);$('vowelList').append(d)});
 const syllables=['بَ','بِ','بُ','تَ','تِ','تُ','مَ','مِ','مُ','نَ','نِ','نُ','لَ','لِ','لُ','سَ','سِ','سُ','ا','بْ','تْ','مْ'];syllables.forEach(s=>{let b=document.createElement('button');b.textContent=s;b.onclick=()=>{if(built.length>=8)return;built.push(s);$('assembly').textContent=built.join('');$('buildFeedback').textContent='Bien ! Ajoute une autre syllabe ou écoute ton assemblage.';speak(s)};$('syllableGrid').append(b)});$('clearAssembly').onclick=()=>{built=[];$('assembly').textContent='اختر مقطعًا';$('buildFeedback').textContent=''};$('sayAssembly').onclick=()=>{if(built.length)speak(built.join(''));else $('buildFeedback').textContent='Choisis d’abord une syllabe.'};$('demoWord').onclick=()=>{$('demoResult').textContent='بَ + ا + ب = بَاب'};$('hearDemo').onclick=()=>speak('بَاب');
 const levels=['Reconnaître ب ت م','Découvrir ن ل س','Les trois voyelles courtes','Lire des syllabes simples','Les lettres ج ح خ','Les lettres د ذ ر ز','Les lettres ش ص ض','Les lettres ط ظ ع غ','Les lettres ف ق ك','Les lettres ه و ي','Les formes des lettres','Le soukoune','Les voyelles longues','Le tanwin','Lire des mots','Lire de petites phrases'];levels.forEach((t,i)=>{let d=document.createElement('div');d.className='lesson row between';d.innerHTML='<div><b>Niveau '+(i+1)+' · '+t+'</b><div class="muted">'+(i<4?'Leçon et entraînement':'À découvrir dans ton parcours')+'</div></div><span class="badge">'+(i===0?'À commencer':'À venir')+'</span>';$('levelList').append(d)});
