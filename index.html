@@ -17,6 +17,36 @@
 #letterlab .pulse{animation:labPulse .45s ease}
 @keyframes labPulse{50%{transform:scale(1.035)}}
 
+
+/* Atelier alphabet : parcours compact, sans allers-retours */
+#letterlab .lab-shell{max-width:620px;margin:0 auto}
+#letterlab .lab-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:4px 2px 10px}
+#letterlab .lab-top h2{font-size:21px;margin:7px 0 0}
+#letterlab .lab-steps{display:flex;gap:7px;overflow-x:auto;padding:10px 2px 12px;scrollbar-width:none}
+#letterlab .lab-steps button{flex:0 0 34px;min-height:34px;padding:4px;border-radius:50%;background:#f0e5d5;color:#4b392d;font-size:12px}
+#letterlab .lab-steps button.active{background:#2865c7;color:white;box-shadow:0 0 0 3px #dce8ff}
+#letterlab .lab-steps button.done{background:#dff3e8;color:#176b55}
+#letterlab .lab-main{background:#fffdfa;border:1px solid #eadcc8;border-radius:22px;padding:15px;box-shadow:0 5px 20px #49372c0b}
+#letterlab .lab-letter-wrap{display:flex;align-items:center;justify-content:center;gap:18px;background:#fff5e5;border-radius:18px;padding:12px;margin-bottom:10px}
+#letterlab .lab-letter{font-size:88px;min-width:112px;text-align:center;line-height:1.35}
+#letterlab .lab-letter-info h2{margin:0 0 4px;font-size:20px}
+#letterlab .lab-letter-info p{margin:0 0 8px;font-size:14px;color:#60746a}
+#letterlab .lab-tip{padding:10px 12px;border-radius:13px;background:#eaf1ff;color:#244f91;font-size:14px;margin:10px 0}
+#letterlab .lab-shapes{display:flex;gap:7px;margin:10px 0}
+#letterlab .lab-shapes div{flex:1;text-align:center;background:#f7f1e8;border-radius:12px;padding:5px 2px;font-size:11px;color:#6b5a4c}
+#letterlab .lab-shapes .ar{font-size:27px;color:#2459a8;display:block}
+#letterlab .lab-question{border-top:1px solid #eee2d1;padding-top:10px}
+#letterlab .lab-question h3{margin:0;font-size:17px}
+#letterlab .lab-options{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+#letterlab .lab-options button{min-height:62px;padding:5px;background:#eef3ff;color:#215bb1;font-size:32px}
+#letterlab .lab-options button:disabled{opacity:1}
+#letterlab .lab-options button.correct{background:#dff3e8;color:#176b55;outline:2px solid #2b966d}
+#letterlab .lab-options button.incorrect{background:#ffe9e2;color:#983f2c}
+#letterlab .lab-bottom{display:flex;justify-content:space-between;align-items:center;margin-top:12px}
+#letterlab .lab-review{width:100%;margin-top:10px}
+#letterlab .feedback{min-height:24px;margin:7px 0;font-size:14px}
+@media(max-width:390px){#letterlab .lab-letter{font-size:76px;min-width:90px}#letterlab .lab-main{padding:11px}#letterlab .lab-letter-wrap{gap:8px}}
+
 </style>
 <style>
 :root{color:#30251f;background:#fff7eb}
@@ -46,58 +76,24 @@ footer{color:#827366}
 </head>
 <body><header><div class="top"><div class="row between"><div><h1>Je lis l’arabe 🌿</h1><p>Un pas après l’autre, de la lettre au mot.</p></div><span class="pill" style="background:#ffffff25;color:white">تعلم العربية</span></div></div></header>
 <main class="wrap">
-<nav aria-label="Navigation"><button class="active" data-page="home">Accueil</button><button data-page="start">Débuter</button><button data-page="letters">Lettres</button><button data-page="letterlab">Atelier lettres</button><button data-page="forms">Formes</button><button data-page="sounds">Voyelles</button><button data-page="build">Assembler</button><button data-page="path">Parcours</button><button data-page="quiz">Quiz</button><button data-page="games">Jeux</button><button data-page="academy">Académie</button></nav>
-<section id="home"><div class="card"><div class="hero"><h2>مرحبا ! Bienvenue</h2><p>Pars de zéro : découvre les lettres, comprends leurs formes, écoute les voyelles et apprends à lire pas à pas. Les voyelles seront retirées progressivement.</p><div class="row"><span class="pill" id="learnedCount">0 / 28 lettres découvertes</span><span class="pill" id="starCount">⭐ 0 étoile</span></div><div class="bar" style="margin-top:12px"><span id="progressBar"></span></div></div><div class="statgrid"><div class="stat"><b id="statLetters">0</b><small>Lettres</small></div><div class="stat"><b id="statStars">0</b><small>Étoiles</small></div><div class="stat"><b id="statQuiz">0</b><small>Réussites</small></div></div></div><div class="card"><h3>Ton petit programme</h3><p>① Découvre 2 lettres · ② Écoute et répète · ③ Assemble 2 syllabes.</p><button data-go="letters">Commencer</button> <button class="soft" data-go="build">Aller à l’atelier</button></div><div class="card"><h3>Conseil du jour</h3><p class="muted">En arabe, on lit généralement de droite à gauche. Prends le temps d’observer la forme de chaque lettre.</p></div></section>
+<nav aria-label="Navigation"><button class="active" data-page="home">Accueil</button><button data-page="start">Débuter</button><button data-page="letterlab">Alphabet</button><button data-page="forms">Formes</button><button data-page="sounds">Voyelles</button><button data-page="build">Assembler</button><button data-page="path">Parcours</button><button data-page="quiz">Quiz</button><button data-page="games">Jeux</button><button data-page="academy">Académie</button></nav>
+<section id="home"><div class="card"><div class="hero"><h2>مرحبا ! Bienvenue</h2><p>Pars de zéro : découvre les lettres, comprends leurs formes, écoute les voyelles et apprends à lire pas à pas. Les voyelles seront retirées progressivement.</p><div class="row"><span class="pill" id="learnedCount">0 / 28 lettres découvertes</span><span class="pill" id="starCount">⭐ 0 étoile</span></div><div class="bar" style="margin-top:12px"><span id="progressBar"></span></div></div><div class="statgrid"><div class="stat"><b id="statLetters">0</b><small>Lettres</small></div><div class="stat"><b id="statStars">0</b><small>Étoiles</small></div><div class="stat"><b id="statQuiz">0</b><small>Réussites</small></div></div></div><div class="card"><h3>Ton petit programme</h3><p>① Découvre 2 lettres · ② Écoute et répète · ③ Assemble 2 syllabes.</p><button data-go="letterlab">Commencer l’alphabet</button> <button class="soft" data-go="build">Aller à l’atelier</button></div><div class="card"><h3>Conseil du jour</h3><p class="muted">En arabe, on lit généralement de droite à gauche. Prends le temps d’observer la forme de chaque lettre.</p></div></section>
 <section id="letterlab" hidden>
-<div class="card">
-  <span class="badge">ATELIER DES LETTRES · 5 MIN</span>
-  <h2>Apprends une lettre à la fois 🌱</h2>
-  <p class="muted">Observe sa forme, repère ses points, écoute son nom, puis entraîne-toi. Tu peux refaire les leçons autant que tu veux.</p>
-  <div class="row"><strong id="labProgressText">Étape 1 sur 16</strong><strong id="labStars">0 ⭐</strong></div>
+<div class="lab-shell">
+  <div class="lab-top"><div><span class="badge">TON ATELIER · 5 MIN</span><h2>Les lettres, tout simplement 🌱</h2></div><strong id="labProgressText">1 / 28</strong></div>
   <div class="bar"><span id="labProgressBar" style="width:0%"></span></div>
-</div>
-<div class="card">
-  <h2>🗺️ Ton chemin de lecture</h2>
-  <p class="muted">Les étapes se débloquent après validation de la précédente. Tu peux toujours revenir réviser les étapes déjà ouvertes.</p>
-  <div id="letterRoad" class="lesson-list"></div>
-</div>
-<div class="card" id="guidedLesson">
-  <span class="badge" id="labStageBadge">ÉTAPE 1 · DÉCOUVERTE</span>
-  <h2 id="labTitle">Rencontre la lettre ب</h2>
-  <p id="labIntro">Aujourd’hui, une seule nouveauté : reconnaître la lettre bâ.</p>
-  <div class="detail" style="text-align:center">
-    <div class="ar" id="labGlyph" style="font-size:76px">ب</div>
-    <h3 id="labName">بَاء · bâ</h3>
-    <p id="labSound" class="muted">Le son « b », comme dans « bateau ».</p>
-    <p id="labMemory">Astuce mémoire : imagine une petite barque avec un point sous la coque.</p>
-    <button id="labListen">🔊 Écouter le nom</button>
+  <div class="lab-steps" id="letterRoad" aria-label="Progression des lettres"></div>
+  <div class="lab-main">
+    <div class="lab-letter-wrap"><div class="lab-letter ar" id="labGlyph">ب</div><div class="lab-letter-info"><h2 id="labName">بَاء · bâ</h2><p id="labSound">Le son « b », comme dans bateau.</p><button class="soft" id="labListen">🔊 Écouter</button></div></div>
+    <div class="lab-tip" id="labMemory">💡 Un point sous la lettre : pense à une petite barque.</div>
+    <div class="lab-shapes" id="labShapes"></div>
+    <div class="lab-question"><div class="row between"><h3 id="labQuestion">Trouve la lettre ب</h3><span class="pill" id="labStepCount">Défi 1</span></div><p class="muted" id="labPrompt">Touche la bonne lettre pour continuer.</p><div id="labExercise" class="lab-options"></div><p id="labFeedback" class="feedback" aria-live="polite"></p></div>
+    <div class="lab-bottom"><span id="labStars">⭐ 0</span><span class="muted">Tu peux faire une pause quand tu veux.</span></div>
   </div>
-  <h3>Observe ses formes</h3>
-  <div class="grid" id="labShapes"></div>
-  <p class="small muted">Les lettres arabes changent de forme selon leur place. Six lettres (ا د ذ ر ز و) ne se lient pas à la lettre suivante située à leur gauche. Les formes exactes doivent être vérifiées dans un manuel de lecture avec un professeur.</p>
-</div>
-<div class="card">
-  <h2>🎯 Mini-défis</h2>
-  <div class="tabs">
-    <button class="active" data-labmode="recognize">Reconnaître</button>
-    <button data-labmode="listen">Écouter</button>
-    <button data-labmode="match">Associer</button>
-    <button data-labmode="build">Assembler</button>
-  </div>
-  <div id="labExercise"></div>
-  <p id="labFeedback" class="feedback" aria-live="polite" hidden></p>
-  <div class="row">
-    <button class="soft" id="labRetry">Recommencer</button>
-    <button id="labValidate" class="gold">Valider l’étape ⭐</button>
-  </div>
-</div>
-<div class="card">
-  <h3>🧠 Tes lettres à revoir</h3>
-  <p class="muted">Les erreurs reviennent ici pour être retravaillées plus tard.</p>
-  <div id="labReview" class="muted">Aucune erreur enregistrée pour le moment.</div>
+  <button class="soft lab-review" id="labReviewButton">Réviser mes erreurs <span id="labReviewCount">0</span></button>
 </div>
 </section>
-<section id="letters" hidden><div class="card"><h2 class="section-title">Les 28 lettres</h2><p class="muted">Touche une lettre pour voir son nom et écouter sa prononciation.</p><div class="grid" id="letterGrid"></div><div class="detail" id="letterDetail" hidden><div class="ar" id="letterGlyph"></div><h2 id="letterName"></h2><p class="muted" id="letterHint"></p><div class="row" style="justify-content:center"><button id="letterSpeak">🔊 Écouter</button><button class="soft" id="markLearned">Marquer comme découverte</button></div></div></div></section>
+<section id="letters" hidden><div class="card"><h2 class="section-title">Les 28 lettres</h2><p class="muted"></p><div class="grid" id="letterGrid"></div><div class="detail" id="letterDetail" hidden><div class="ar" id="letterGlyph"></div><h2 id="letterName"></h2><p class="muted" id="letterHint"></p><div class="row" style="justify-content:center"><button id="letterSpeak">🔊 Écouter</button><button class="soft" id="markLearned">Marquer comme découverte</button></div></div></div></section>
 <section id="start" hidden>
 <div class="card">
 <h2>Bienvenue dans ta première leçon 🌿</h2>
@@ -437,68 +433,21 @@ vocab.forEach(([a,f])=>{
 newLetterGame();newDotGame();newTF();gameStats();
 update();
 
-// Atelier guidé de l'alphabet : sauvegarde indépendante dans localStorage.
-const labStages=[
- {title:"La famille de ب",intro:"Découvre bâ et apprends à repérer son point en dessous.",letter:1,kind:"letter"},
- {title:"La famille de ت",intro:"Compare bâ et tâ : même corps, mais deux points au-dessus pour tâ.",letter:2,kind:"letter"},
- {title:"La famille de ث",intro:"Trois points au-dessus : observe leur disposition.",letter:3,kind:"letter"},
- {title:"La famille de ن",intro:"Un point au-dessus : distingue nûn des lettres proches.",letter:24,kind:"letter"},
- {title:"La famille de ي",intro:"Observe les deux points sous yâ et sa forme finale.",letter:27,kind:"letter"},
- {title:"Les lettres sans liaison après",intro:"Découvre ا د ذ ر ز و : elles ne s’attachent pas à la lettre suivante à gauche.",letter:0,kind:"nonjoin"},
- {title:"Les formes de ج ح خ",intro:"Même corps, positions de point différentes : dessous, aucun, dessus.",letter:4,kind:"family"},
- {title:"Les familles س ش",intro:"Un corps commun, et les trois points de ش.",letter:11,kind:"family"},
- {title:"Les lettres emphatiques",intro:"Repère ص ض ط ظ et écoute la différence de résonance.",letter:13,kind:"family"},
- {title:"Les lettres gutturales",intro:"Découvre ع غ ح خ et prends le temps d’écouter.",letter:17,kind:"family"},
- {title:"Révision des familles",intro:"Mélange les lettres apprises et repère les points.",letter:1,kind:"review"},
- {title:"Reconnaître les lettres isolées",intro:"Retrouve les lettres même quand elles sont présentées dans un ordre différent.",letter:1,kind:"review"},
- {title:"Les formes au début",intro:"Observe comment la lettre se relie à celle qui suit.",letter:1,kind:"forms"},
- {title:"Les formes au milieu",intro:"Observe les liaisons des deux côtés quand elles sont possibles.",letter:1,kind:"forms"},
- {title:"Les formes à la fin",intro:"Observe la forme finale et les lettres qui coupent la liaison.",letter:1,kind:"forms"},
- {title:"Bilan des lettres",intro:"Révise les 28 lettres avant de passer aux voyelles.",letter:1,kind:"review"}
-];
+// Atelier compact : une seule vue, écoute et exercice réunis, passage automatique.
 const labLetters=[
- ['ا','alif','اَلِف'],['ب','bâ','بَاء'],['ت','tâ','تَاء'],['ث','thâ','ثَاء'],['ج','jîm','جِيم'],['ح','ḥâ','حَاء'],['خ','khâ','خَاء'],['د','dâl','دَال'],['ذ','dhâl','ذَال'],['ر','râ','رَاء'],['ز','zây','زَاي'],['س','sîn','سِين'],['ش','shîn','شِين'],['ص','ṣâd','صَاد'],['ض','ḍâd','ضَاد'],['ط','ṭâ','طَاء'],['ظ','ẓâ','ظَاء'],['ع','ʿayn','عَيْن'],['غ','ghayn','غَيْن'],['ف','fâ','فَاء'],['ق','qâf','قَاف'],['ك','kâf','كَاف'],['ل','lâm','لَام'],['م','mîm','مِيم'],['ن','nûn','نُون'],['ه','hâ','هَاء'],['و','wâw','وَاو'],['ي','yâ','يَاء']
+ ['ا','alif','اَلِف','La ligne verticale : imagine un bâton droit.'],['ب','bâ','بَاء','Un point en dessous : pense à une petite barque.'],['ت','tâ','تَاء','Deux points au-dessus : deux petites graines.'],['ث','thâ','ثَاء','Trois points au-dessus : compte-les doucement.'],['ج','jîm','جِيم','Un point en dessous du corps arrondi.'],['ح','ḥâ','حَاء','Même corps que jîm, sans point.'],['خ','khâ','خَاء','Même corps, avec un point au-dessus.'],['د','dâl','دَال','Une forme courte et ouverte.'],['ذ','dhâl','ذَال','Comme dâl, avec un point au-dessus.'],['ر','râ','رَاء','Une courbe simple, sans point.'],['ز','zây','زَاي','Comme râ, avec un point au-dessus.'],['س','sîn','سِين','Trois petites dents, sans point.'],['ش','shîn','شِين','Comme sîn, avec trois points au-dessus.'],['ص','ṣâd','صَاد','Une forme plus profonde : écoute bien le son.'],['ض','ḍâd','ضَاد','Comme ṣâd, avec un point.'],['ط','ṭâ','طَاء','Une lettre emphatique, à écouter avec un professeur.'],['ظ','ẓâ','ظَاء','Comme ṭâ, avec un point au-dessus.'],['ع','ʿayn','عَيْن','Une forme particulière, prends le temps de l’observer.'],['غ','ghayn','غَيْن','Comme ʿayn, avec un point au-dessus.'],['ف','fâ','فَاء','Un point au-dessus.'],['ق','qâf','قَاف','Deux points au-dessus.'],['ك','kâf','كَاف','Repère sa petite marque en haut.'],['ل','lâm','لَام','Une grande hampe qui monte.'],['م','mîm','مِيم','Une forme arrondie.'],['ن','nûn','نُون','Un point au-dessus.'],['ه','hâ','هَاء','Une forme arrondie et légère.'],['و','wâw','وَاو','Une boucle avec une queue.'],['ي','yâ','يَاء','Deux points en dessous.']
 ];
-let labState=JSON.parse(localStorage.getItem('jla-letter-lab')||'{"unlocked":0,"done":[],"stars":0,"review":[]}');
-let labStage=Math.min(labState.unlocked||0,15), labMode='recognize', labCorrect=false;
-function labSave(){localStorage.setItem('jla-letter-lab',JSON.stringify(labState));}
-function labSpeak(t){if(!('speechSynthesis'in window)){labMsg("La voix arabe n’est pas disponible sur ce navigateur. Tu peux lire le nom à voix haute.");return;}speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(t);u.lang='ar-SA';u.rate=.72;speechSynthesis.speak(u);}
-function labMsg(t,ok=false){let e=document.getElementById('labFeedback');e.hidden=false;e.textContent=t;e.style.background=ok?'#e8faf4':'#fff0ed';e.style.color=ok?'#126c56':'#8b392e';}
-function labCurrent(){return labStages[labStage];}
-function labRender(){
- const s=labCurrent(),l=labLetters[s.letter];
- document.getElementById('labProgressText').textContent='Étape '+(labStage+1)+' sur 16';
- document.getElementById('labStars').textContent=(labState.stars||0)+' ⭐';
- document.getElementById('labProgressBar').style.width=((labState.done||[]).length/16*100)+'%';
- document.getElementById('labStageBadge').textContent='ÉTAPE '+(labStage+1)+' · LEÇON COURTE';
- document.getElementById('labTitle').textContent=s.title;
- document.getElementById('labIntro').textContent=s.intro;
- document.getElementById('labGlyph').textContent=l[0];
- document.getElementById('labName').textContent=l[2]+' · '+l[1];
- document.getElementById('labSound').textContent='Prononce le nom « '+l[1]+' » doucement. Le son de la lettre se travaille ensuite avec les voyelles.';
- document.getElementById('labMemory').textContent=s.letter===1?'Astuce mémoire : imagine une petite barque avec un point sous la coque.':s.letter===2?'Astuce mémoire : deux points au-dessus, comme deux petites graines.':'Astuce mémoire : regarde d’abord le corps, puis compte les points et repère leur place.';
- const shapes=document.getElementById('labShapes');shapes.innerHTML='';
- const forms=({1:['ب','بـ','ـبـ','ـب'],2:['ت','تـ','ـتـ','ـت'],3:['ث','ثـ','ـثـ','ـث'],4:['ج','جـ','ـجـ','ـج'],0:['ا','ا','ـا','ـا'],7:['د','د','ـد','ـد'],9:['ر','ر','ـر','ـر'],26:['و','و','ـو','ـو'],27:['ي','يـ','ـيـ','ـي']})[s.letter]||[l[0],l[0],l[0],l[0]];
- ['Isolée','Début','Milieu','Fin'].forEach((label,i)=>{let d=document.createElement('div');d.className='shape-card';d.innerHTML='<div class="ar">'+forms[i]+'</div><b>'+label+'</b>';shapes.append(d)});
- document.getElementById('labRoad').innerHTML=labStages.map((x,i)=>{let done=(labState.done||[]).includes(i),open=i<=(labState.unlocked||0);return '<button class="lesson '+(done?'done ':'')+(i===labStage?'current ':'')+(!open?'locked':'')+'" '+(!open?'disabled':'')+' onclick="labGo('+i+')"><span>ÉTAPE '+(i+1)+'</span><strong>'+(done?'✓ ':'')+x.title+'</strong><span>'+(done?'Validée':open?'À découvrir':'🔒 À débloquer')+'</span></button>'}).join('');
- document.getElementById('labReview').textContent=(labState.review||[]).length?labState.review.slice(-8).map(x=>x.name+' ('+x.count+' erreur'+(x.count>1?'s':'')+')').join(' · '):'Aucune erreur enregistrée pour le moment.';
- labExercise();document.getElementById('labFeedback').hidden=true;labCorrect=false;
-}
-function labGo(i){if(i>(labState.unlocked||0))return;labStage=i;labRender();}
-function labRecordWrong(index){labState.review=labState.review||[];let item=labState.review.find(x=>x.index===index);if(item)item.count++;else labState.review.push({index,name:labLetters[index][1],count:1});labSave();}
-function labExercise(){
- const s=labCurrent(),correct=labLetters[s.letter],box=document.getElementById('labExercise');box.innerHTML='';
- let prompt=document.createElement('p');prompt.className='muted';
- if(labMode==='recognize'){prompt.textContent='Retrouve la lettre '+correct[1]+' parmi ces propositions.';box.append(prompt);let opts=[s.letter];while(opts.length<4){let n=Math.floor(Math.random()*28);if(!opts.includes(n))opts.push(n)}opts.sort(()=>Math.random()-.5).forEach(n=>labOption(box,labLetters[n][0],n===s.letter,n));}
- if(labMode==='listen'){prompt.textContent='Écoute le nom de la lettre, puis choisis sa forme.';box.append(prompt);let b=document.createElement('button');b.textContent='🔊 Écouter';b.onclick=()=>labSpeak(correct[2]);box.append(b);let opts=[s.letter];while(opts.length<4){let n=Math.floor(Math.random()*28);if(!opts.includes(n))opts.push(n)}opts.sort(()=>Math.random()-.5).forEach(n=>labOption(box,labLetters[n][0],n===s.letter,n));}
- if(labMode==='match'){prompt.textContent='Associe le nom à la bonne lettre : '+correct[1]+'.';box.append(prompt);let opts=[s.letter];while(opts.length<4){let n=Math.floor(Math.random()*28);if(!opts.includes(n))opts.push(n)}opts.sort(()=>Math.random()-.5).forEach(n=>labOption(box,labLetters[n][0],n===s.letter,n));}
- if(labMode==='build'){prompt.textContent='Assemble ce petit mot vocalisé en retrouvant ses lettres dans l’ordre de lecture arabe : بَابٌ (bâb, une porte).';box.append(prompt);['ب','ا','ب'].forEach((ch,i)=>{let b=document.createElement('button');b.className='choice';b.textContent='Lettre '+(i+1)+' : '+ch;b.onclick=()=>{b.classList.add('good');labMsg('Bien observé. Le mot se lit de droite à gauche : بَابٌ. Fais vérifier la lecture et la vocalisation par un professeur.',true);labCorrect=true};box.append(b)});}
-}
-function labOption(box,glyph,good,index){let b=document.createElement('button');b.className='choice';b.innerHTML='<span class="ar" style="font-size:35px">'+glyph+'</span>';b.onclick=()=>{if(good){labCorrect=true;labMsg('Bravo ! Tu as reconnu la bonne lettre. ⭐',true);b.classList.add('good')}else{labCorrect=false;labRecordWrong(index);labMsg('Pas encore. Observe le corps de la lettre et ses points, puis recommence.');b.classList.add('bad')}};box.append(b)}
-document.querySelectorAll('[data-labmode]').forEach(b=>b.onclick=()=>{labMode=b.dataset.labmode;document.querySelectorAll('[data-labmode]').forEach(x=>x.classList.toggle('active',x===b));labExercise();document.getElementById('labFeedback').hidden=true;labCorrect=false});
-document.getElementById('labListen').onclick=()=>labSpeak(labLetters[labCurrent().letter][2]);
-document.getElementById('labRetry').onclick=()=>{labExercise();document.getElementById('labFeedback').hidden=true;labCorrect=false};
-document.getElementById('labValidate').onclick=()=>{if(!labCorrect){labMsg('Fais d’abord un mini-défi correctement pour valider cette étape.');return;}labState.done=labState.done||[];if(!labState.done.includes(labStage)){labState.done.push(labStage);labState.stars=(labState.stars||0)+3;}labState.unlocked=Math.max(labState.unlocked||0,Math.min(15,labStage+1));labSave();labRender();labMsg('Étape validée ! Tu gagnes 3 étoiles. Reviens réviser quand tu veux.',true)};
+let labState;try{labState=JSON.parse(localStorage.getItem('jla-letter-lab')||'{}')}catch(e){labState={}}
+if(!Array.isArray(labState.done))labState.done=[];if(!Array.isArray(labState.review))labState.review=[];labState.index=Math.max(0,Math.min(27,labState.index||0));labState.stars=labState.stars||0;
+let labCorrect=false,labReviewMode=false;
+function labSave(){localStorage.setItem('jla-letter-lab',JSON.stringify(labState))}
+function labSpeak(text){if(!('speechSynthesis'in window)){document.getElementById('labFeedback').textContent='La voix arabe n’est pas disponible ici. Lis le nom doucement à voix haute.';return}speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(text);u.lang='ar-SA';u.rate=.75;speechSynthesis.speak(u)}
+function labForms(i){const f={0:['ا','ا','ـا','ـا'],1:['ب','بـ','ـبـ','ـب'],2:['ت','تـ','ـتـ','ـت'],3:['ث','ثـ','ـثـ','ـث'],4:['ج','جـ','ـجـ','ـج'],7:['د','د','ـد','ـد'],9:['ر','ر','ـر','ـر'],26:['و','و','ـو','ـو'],27:['ي','يـ','ـيـ','ـي']};return f[i]||[labLetters[i][0],labLetters[i][0],labLetters[i][0],labLetters[i][0]]}
+function labRender(){let i=labState.index,l=labLetters[i];document.getElementById('labProgressText').textContent=(i+1)+' / 28';document.getElementById('labProgressBar').style.width=((labState.done.length/28)*100)+'%';document.getElementById('labGlyph').textContent=l[0];document.getElementById('labName').textContent=l[2]+' · '+l[1];document.getElementById('labSound').textContent='Écoute le nom, puis répète-le doucement.';document.getElementById('labMemory').textContent='💡 '+l[3];let forms=labForms(i),labels=['Seule','Début','Milieu','Fin'];document.getElementById('labShapes').innerHTML=forms.map((x,j)=>'<div><span class="ar">'+x+'</span>'+labels[j]+'</div>').join('');document.getElementById('labStepCount').textContent='Lettre '+(i+1);document.getElementById('labQuestion').textContent='À toi de jouer : retrouve '+l[1];document.getElementById('labPrompt').textContent='Touche la bonne lettre. Si tu réussis, on passe automatiquement à la suivante.';document.getElementById('labStars').textContent='⭐ '+labState.stars;document.getElementById('labReviewCount').textContent=labState.review.length;document.getElementById('letterRoad').innerHTML=labLetters.map((x,n)=>'<button title="'+x[1]+'" class="'+(n===i?'active ':'')+(labState.done.includes(n)?'done':'')+'" onclick="labJump('+n+')">'+(labState.done.includes(n)?'✓':n+1)+'</button>').join('');document.getElementById('labFeedback').textContent='';labCorrect=false;labMakeChoices()}
+function labMakeChoices(){let i=labState.index,opts=[i];while(opts.length<4){let n=Math.floor(Math.random()*28);if(!opts.includes(n))opts.push(n)}opts.sort(()=>Math.random()-.5);document.getElementById('labExercise').innerHTML=opts.map(n=>'<button onclick="labAnswer('+n+',this)" aria-label="Lettre '+labLetters[n][1]+'">'+labLetters[n][0]+'</button>').join('')}
+function labAnswer(n,btn){let fb=document.getElementById('labFeedback');if(n===labState.index){if(!labState.done.includes(n)){labState.done.push(n);labState.stars+=1}btn.classList.add('correct');document.querySelectorAll('#labExercise button').forEach(x=>x.disabled=true);fb.textContent='Bravo ! ⭐ On continue…';labSave();setTimeout(()=>{if(labState.index<27){labState.index++;labSave();labRender()}else{fb.textContent='Bravo ! Tu as parcouru les 28 lettres. Reviens les réviser quand tu veux.'}},850)}else{btn.classList.add('incorrect');fb.textContent='Pas grave ! Regarde les points et la forme, puis essaie encore.';let item=labState.review.find(x=>x.index===labState.index);if(item)item.count++;else labState.review.push({index:labState.index,count:1});labSave();document.getElementById('labReviewCount').textContent=labState.review.length}}
+function labJump(i){labState.index=i;labReviewMode=false;labSave();labRender()}
+document.getElementById('labListen').onclick=()=>labSpeak(labLetters[labState.index][2]);
+document.getElementById('labReviewButton').onclick=()=>{if(!labState.review.length){document.getElementById('labFeedback').textContent='Pas encore d’erreur à réviser. Continue tranquillement !';return}let item=labState.review[0];labState.index=item.index;labRender();document.getElementById('labFeedback').textContent='Révision : prends ton temps pour cette lettre.'};
 document.querySelectorAll('[data-page]').forEach(b=>b.addEventListener('click',()=>{if(b.dataset.page==='letterlab')labRender()}));
-
 </script></body></html>
